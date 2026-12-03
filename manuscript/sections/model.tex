@@ -1,0 +1,47 @@
+% Physical channel, information window, Gaussian model, and sign changes of zero moments.
+\section{What the samples measure}\label{sec:model}
+\subsection{A first-order channel and a terminal task}
+Let \(T>0\) be the present query time and \(0=t_0<t_1<\cdots<t_n=T\) the available sampling times. After subtracting the known input and initial-state response, the channel and task are
+\begin{equation}
+ \dot z+az=d,\qquad z(0)=0,\qquad Q(d)=d'(T),
+ \label{eq:plant}
+\end{equation}
+where \(a\ge0\) is known and the derivative is taken from the left. In the example \(J\dot\omega+b\omega=u+d\), let \(\omega_u\) be the response to the known input and initial condition. Then \(z=J(\omega-\omega_u)\) satisfies \eqref{eq:plant} with \(a=b/J\). A speed error is multiplied by \(J\) in the compensated observations. The sensor model is
+\begin{align}
+ y_i&=(A_t d)_i+n_i, &
+ (A_t d)_i&=\int_0^{t_i}e^{-a(t_i-u)}d(u)\,\dd u, \label{eq:raw}\\
+ \norm{n}_\nu&\le N, &
+ \norm{v}_\nu&=\max_{1\le i\le n}|v_i|/\nu_i,\qquad \nu_i>0 .\nonumber
+\end{align}
+Each raw sensor error can take any value in its prescribed interval. We assume no noise distribution. In particular, two clean state histories within \(2N\) in this weighted norm can give the same noisy record by taking their midpoint.
+
+Write \(\alpha_i=e^{-a(t_i-t_{i-1})}\) and \(z_i=z(t_i)\). The interval moments satisfy
+\begin{equation}
+ z_i-\alpha_i z_{i-1}
+ =\int_{t_{i-1}}^{t_i}e^{-a(t_i-u)}d(u)\,\dd u .
+ \label{eq:disjoint}
+\end{equation}
+The transformation is invertible since \(z_0=0\) is known. Its noise terms \(n_i-\alpha_i n_{i-1}\), with \(n_0=0\), share raw errors. We use interval moments for identifiability and the original sensor box for noise analysis.
+
+\subsection{Gaussian rule families}
+Let \(s:[0,T]\to I=s([0,T])\) be a known continuous path with a left derivative at \(T\). Write \(s_T=s(T)\). A normalized one-dimensional Gaussian bank with \(m\ge2\) rules has the form
+\begin{equation}
+ F(s)=\frac{\sum_j \mu_j(s)p_j(s)}{\sum_j\mu_j(s)},
+ \qquad \mu_j(s)=e^{-(s-c_j)^2/(2\sigma_j^2)}.
+ \label{eq:bank}
+\end{equation}
+Here \(p_j\) is a real polynomial of degree at most \(r\ge0\). Centers are in a fixed compact set and
+\(0<\sigma_{\min}\le\sigma_j\le\sigma_{\max}<\infty\).
+Coincident rules are admissible. Parameter sets for estimation are compact.
+
+For \(d=F\circ s\), define \(AF=A_t(F\circ s)\) and \(Q_sF=\dot s(T)F'(s_T)\). A time-window observation \(H_iF=\int_{J_i}w_i(t)F(s(t))\,\dd t\), with nonnegative integrable \(w_i\), induces a positive measure \(\pi_i\) on antecedent values, so \(H_iF=\int_I F\,\dd\pi_i\). We require the support of each selected measure to be a nontrivial closed interval \(I_i\), with mutually disjoint interiors. Thus every open subinterval of \(I_i\) has positive weight. A strictly monotone sweep with positive weights on disjoint time windows satisfies this condition, including the channel partition in \eqref{eq:disjoint}. The path can also pause or reverse inside one bin provided its weighted support meets the same test. The interval norm is
+\(\norm{F}_{C^1(I)}=\max\{\norm{F}_\infty,\norm{F'}_\infty\}\), with differentiation in \(s\). The terminal task uses only observations through \(T\).
+
+\begin{lemma}[Zero integral observations]\label{lem:sign}
+If a real analytic \(g\) on a neighborhood of \(I\) is nonzero and \(H_i g=0\) on each of \(n\) such intervals, then \(g\) has at least \(n\) distinct sign changes on \(I\).
+\end{lemma}
+\begin{proof}
+Analyticity precludes vanishing throughout any \(I_i\). If \(g\) has one sign there, it is strictly of that sign on an open subinterval of positive measure. A zero integral therefore requires both signs and an interior crossing. The disjoint interiors give \(n\) distinct crossings.
+\end{proof}
+
+For approximate structure we allow \(d(t)=F(s(t))+e(t)\) with \(\norm e_\infty\le\rho\). A separate bound on \(\Lip(e')\) controls a possible residual slope. These physical budgets must be supplied independently of the observed fitting residual.

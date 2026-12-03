@@ -1,0 +1,56 @@
+% Sharp count, attainable numerator space, and separation of the terminal derivative.
+\section{How many observations identify the derivative?}\label{sec:counts}
+For a known common width \(\sigma\), fix distinct template centers \(b_j\), write \(c_j=b_j+\eta\), and set \(\Lambda=\{\lambda_j=b_j/\sigma^2:1\le j\le m\}\). Removing the factors common to every rule gives \(F_\eta=B_\eta/Z_\eta\), where
+\begin{equation}
+ B_\eta(s)=\sum_j a_{\eta j}p_j(s)e^{\lambda_j s},\qquad
+ Z_\eta(s)=\sum_j a_{\eta j}e^{\lambda_j s},
+ \label{eq:common}
+\end{equation}
+with \(a_{\eta j}=\exp[-(b_j+\eta)^2/(2\sigma^2)]>0\). Thus translation changes positive coefficients while leaving the set of frequencies fixed. The known-calibration case follows by fixing \(\eta\).
+
+\begin{lemma}[Real exponential polynomials]\label{lem:zeros}
+For distinct real \(\lambda\) and integer multiplicities \(k_\lambda\ge1\), the functions \(s^h e^{\lambda s}\), \(0\le h<k_\lambda\), span a space of dimension \(D=\sum_\lambda k_\lambda\). A nonzero member has at most \(D-1\) real zeros on an interval, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+These are the independent solutions of the constant-coefficient equation with characteristic polynomial \(\prod_\lambda(x-\lambda)^{k_\lambda}\). For the zero count, divide a member by \(e^{\lambda_* s}\) at one of its frequencies and differentiate. The polynomial at \(\lambda_*\) loses one degree, and differentiation preserves the other degree bounds. The resulting space therefore has dimension \(D-1\). If the derivative vanishes identically, the original nonzero function has no zeros. Otherwise Rolle's theorem with multiplicities and induction from \(D=1\) prove the claim. This is the real-exponent case of the extended Chebyshev property \cite{chebyshev}.
+\end{proof}
+
+\begin{theorem}[Stability at the sharp common-width counts]\label{thm:counts}
+Use the interval measures of Section~\ref{sec:model} and a known common width. For distinct calibrated centers put \(D=m(r+1)\). For a fixed pattern with unknown common translation put \(D=(r+1)|\Lambda+\Lambda|\), where \(\Lambda+\Lambda\) contains all pairwise sums. In both cases \(n\ge D\) gives a finite design constant with
+\[
+ \norm{F_+-F_-}_{C^1(I)}\le C_H\norm{H(F_+-F_-)}_\infty
+\]
+uniformly over the allowed compact offsets and consequent values. The calibrated count is sharp for \(Q_s\). For equispaced centers the count \(D=(2m-1)(r+1)\) is sharp if two allowed offsets have coprime denominator polynomials as specified below. Every infinite offset set admits such a pair. These necessity statements assume that \(s_T\) is at or beyond one extreme of the observed bins, that \(\dot s(T)\ne0\), and that the relevant configurations admit consequent neighborhoods representing perturbations about a common profile.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency.} Write a difference of profiles as \(P/Z\) with \(Z>0\). For known centers, \(Z=Z_\eta\) and \(P\) is the difference of the two numerators in \eqref{eq:common}. Its frequencies lie in \(\Lambda\). For two possible translations use
+\begin{equation}
+ P=B_+ Z_- -B_- Z_+,\qquad Z=Z_+ Z_- .
+ \label{eq:cross}
+\end{equation}
+The frequencies of \(P\) now lie in \(\Lambda+\Lambda\), and its degree at each frequency is at most \(r\). In either case all numerators belong to one fixed \(D\)-dimensional space. Normalize a nonzero numerator by the Euclidean norm of its coordinates in the basis of Lemma~\ref{lem:zeros}. Its unit coordinate vectors form a compact sphere, and the denominators range over a compact set of strictly positive functions in \(C^1(I)\). Every limiting quotient is nonzero and analytic. It has at most \(D-1\) zeros, whereas \(D\) vanishing observations would force at least \(D\) sign changes by Lemma~\ref{lem:sign}. Hence the observation norm has a positive minimum on this compact set of quotients, and the \(C^1\) norm has a finite maximum. Their ratio bounds \(C_H\). Equation~\eqref{eq:disjoint} transfers the bound to raw samples when the chosen channel moments satisfy the support condition. For equispaced centers \(|\Lambda+\Lambda|=2m-1\).
+
+\emph{Realizable differences.} With fixed centers, the positive coefficients \(a_{\eta j}\) let us prescribe every numerator direction. For equispaced centers set \(\delta=(b_2-b_1)/\sigma^2>0\), ordering the centers first. Put \(x=e^{\delta s}\) and factor the common exponential:
+\[
+ Z_\eta=C_\eta e^{\lambda_1s}\sum_{j=1}^m a_{0j}(e^{-\delta\eta}x)^{j-1},
+ \quad C_\eta=e^{-b_1\eta/\sigma^2-\eta^2/(2\sigma^2)}.
+\]
+The reduced denominator is \(D_0(e^{-\delta\eta}x)\), where \(D_0\) has degree \(m-1\) and positive constant and leading coefficients. Its finitely many complex roots are nonzero. Two such polynomials can share a root only if their relative scale is a ratio of two roots. For any fixed offset this excludes only finitely many partners. Two admissible settings outside that relation suffice, including on a finite calibration menu.
+
+Fix that pair. For each power \(s^h\), \(0\le h\le r\), the numerator coefficient in \eqref{eq:cross} is the image of
+\[
+ (B_+,B_-)\longmapsto B_+D_- -B_-D_+,
+ \qquad \deg B_\pm\le m-1
+\]
+in polynomial coordinates \(x\). Coprimality gives \(D_+\mid B_+\) and \(D_-\mid B_-\) in the kernel. The degree bounds make the common quotient a scalar. The image therefore has dimension \(2m-1\), the dimension of all polynomials of degree at most \(2m-2\). The powers of \(s\) have independently selectable coefficients. To realize any resulting direction, add sufficiently small multiples of the two coefficient perturbations to interior vectors representing the same profile, for example zero. Their common base cancels.
+
+\emph{Necessity for the terminal derivative.} In either sharp case impose \(D-1\) zero moments on the realizable difference \(P/Z\). With \(Z\) fixed these are homogeneous linear conditions on \(D\) coefficients, so a nonzero \(P\) exists. Each interval contributes an interior root. Lemma~\ref{lem:zeros} makes all \(D-1\) roots simple and leaves no other root, including at \(s_T\). We show that \((P/Z)'(s_T)\ne0\).
+
+If \(s_T\) is at the right extreme or farther right, let \(\lambda_*\) be the largest numerator frequency and put \(u(s)=e^{-\lambda_*s}P(s)\). By Lemma~\ref{lem:zeros}, \(u'\) has at most \(D-2\) zeros. It is nonzero as a function, and the zeros between successive roots of \(u\) exhaust its allowance. Beyond the last root \(\xi\), \(u'\) has a fixed nonzero sign. Since \(u(s_T)=\int_\xi^{s_T}u'(v)\,\dd v\), we have \(u'(s_T)/u(s_T)>0\). The logarithmic derivative \(Z'/Z\) is a convex combination of denominator frequencies in the same range, so
+\begin{equation}
+ \frac{P'(s_T)}{P(s_T)}>\lambda_*\ \ge\ \frac{Z'(s_T)}{Z(s_T)} .
+ \label{eq:end}
+\end{equation}
+At the left extreme take the smallest frequency. To the left of the first root \(u'/u<0\) and both inequalities reverse. In either case \((P/Z)'(s_T)\dot s(T)\ne0\). The two profiles have the same readings and different terminal slopes. For any smaller positive number of observations, split the bin measures into \(D-1\) interval restrictions overall, assigning each boundary atom to one piece. Each restriction still has full support on its closed subinterval. A witness for the refined data cancels every original moment by additivity. With no readings any such pair suffices.
+\end{proof}
+

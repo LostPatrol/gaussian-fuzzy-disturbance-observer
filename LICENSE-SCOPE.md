@@ -1,0 +1,1 @@
+The MIT license applies to repository-authored reproduction code. Copyright is reserved for the manuscripts and their original illustrations. Files supplied by journal publishers or other third parties retain their original terms.

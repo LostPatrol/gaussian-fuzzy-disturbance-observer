@@ -1,0 +1,100 @@
+% Sign changes by variance reduction, collision-uniform compactness, and raw task weights.
+\section{Uniform recovery across rule collisions}\label{sec:stable}
+With independently varying widths, pair numerators contain Gaussian products with different variances. Their polynomial factors share the same center within each product. Accounting for this local structure reduces the number of observations needed for polynomial consequents. For \(L\ge1\), define
+\begin{equation}
+ n_r(L)=\begin{cases}(r+1)L,&r\ \text{odd},\\
+                       (r+2)L-1,&r\ \text{even}.
+        \end{cases}\label{eq:nr}
+\end{equation}
+
+\begin{signlemma}
+A nonzero sum of \(L\) polynomial-weighted Gaussian functions,
+\(P(s)=\sum_{\ell=1}^L p_\ell(s)e^{-a_\ell s^2+b_\ell s+c_\ell}\), with \(a_\ell>0\) and \(\deg p_\ell\le r\), has at most \(n_r(L)-1\) sign changes. The bound persists for nonzero locally uniform limits of such sums or their scalar multiples.
+\end{signlemma}
+\begin{proof}
+For constant factors the bound is the signed-Gaussian zero bound of \cite[Prop.~7, full version]{kmv}. We use variance reduction and variation-diminishing convolution \cite{nahmias,weinberger}.
+Write \(G_v\) for the centered Gaussian density of variance \(v\). Convolution by \(G_v\) cannot increase the sign changes of a signed measure with finitely many ordered sign blocks and finite absolute moments of all orders (including the measures used below). Indeed, up to a positive factor its transform is \(H(x)=\int e^{xt/v-t^2/(2v)}\,\dd\mu(t)\). If the measure has one sign, so does \(H\). Otherwise let \(c\) separate its first two sign blocks. Differentiating \(e^{-cx/v}H(x)\) replaces \(\dd\mu(t)\) by \((t-c)\,\dd\mu(t)/v\), up to the positive exponential factor. The first two blocks now agree in sign. Induction and Rolle's theorem bound the number of distinct zeros of a nonzero transform by the number of input sign changes. An identically zero derivative leaves a constant after rescaling. The Gaussian envelope justifies differentiation under the integral.
+
+First take all variances distinct. One term has at most \(r\) sign changes. For the induction step let \(v\) be the smallest variance and \(c\) its center. Every \(p(t)G_u(t-d)\) is a linear combination of \(\partial_d^jG_u(t-d)\), \(0\le j\le r\), since the polynomial multipliers of these derivatives have successive degrees. For \(u>v\), use \(G_u=G_v*G_{u-v}\) and move the derivatives onto \(G_{u-v}\). The remaining \(L-1\) terms thus equal \(G_v*R\), where \(R\) is another polynomial-weighted Gaussian sum of degree at most \(r\). Approximate the narrowest term by convolving \(G_v\) with at most \(r+1\) signed atoms at \(c,c+\epsilon,\ldots,c+r\epsilon\). The order-\(j\) difference is \(\epsilon^{-j}\sum_{k=0}^j(-1)^{j-k}\binom jk G_v(s-c-k\epsilon)\), so all orders \(j\le r\) use the same nodes and converge uniformly on compact intervals.
+
+Before adding the atoms, set \(R=0\) on \([c-(r+1)\epsilon,c+(r+1)\epsilon]\). The omitted \(L^1\) mass tends to zero, so convolution recovers the original sum in the limit. Removing the interval can only delete sign changes. Inserting the ordered block of atoms creates at most
+\[
+ \kappa_r=2\lfloor(r+2)/2\rfloor
+\]
+additional changes. To see the parity correction, keep the signs just outside the gap fixed. The inserted block has at most \(r+1\) atoms, hence at most \(r+2\) transitions including the two boundaries. The parity of the transition count is fixed by the two exterior signs, so its increase is even. This gives \(\kappa_r=r+1\) for odd \(r\) and \(r+2\) for even \(r\). With only one exterior sign the increase is at most \(r+1\); with none it is at most \(r\). Thus the induction bound is \(r+(L-1)\kappa_r=n_r(L)-1\). Gaussian convolution preserves this upper bound. Any finite sequence of strictly alternating values persists under sufficiently close approximation, so the bound passes to the limit, to repeated variances by perturbation, and to nonzero limits of normalized numerators. 
+\end{proof}
+
+\begin{theorem}[Uniform function and derivative recovery]\label{thm:stable}
+Fix the compact ranges in \eqref{eq:bank} and a design as in Section~\ref{sec:model}. With independent centers and widths, \(n_r(m^2)\) positive interval observations suffice for a constant \(C_H<\infty\) such that every model pair satisfies
+\begin{equation}
+ \norm{F_+-F_-}_{C^1(I)}\le C_H\norm{H(F_+-F_-)}_\infty .
+ \label{eq:uniform}
+\end{equation}
+If each bank shares one width among its rules, the sufficient count is \((r+1)m^2\), also when the two banks have different unknown widths. For a calibrated bank with possibly unequal widths, \(n_r(m)\) suffices uniformly over calibrations when both profiles use the same calibration. In every case the constant covers collisions and transfers to the raw channel samples in \eqref{eq:disjoint}.
+
+For \(m=3,r=1\), the universal count of 18 for independent centers and widths is sharp even for the terminal derivative. There exist fixed compact parameter ranges and two admissible banks with different terminal slopes and the same 17 noiseless uniform raw readings. One can take \(T=1\), \(a=0\), \(s(t)=t\). For each \(a>0\) the same count is necessary for a specified strictly increasing sweep. The lower bound concerns a guarantee across the allowed families and designs.
+\end{theorem}
+\begin{proof}[Proof of sufficiency]
+\emph{Sign changes of the numerator.} Cross multiplication as in \eqref{eq:cross}, now with \(Z_\pm=\sum_j\mu_{\pm,j}\), gives
+\begin{align}
+ P(s)&=\sum_{i,j}\big(p_{+,i}(s)-p_{-,j}(s)\big)
+                       \mu_{+,i}(s)\mu_{-,j}(s) \nonumber\\
+     &=\sum_{\ell=1}^{L}p_\ell(s)e^{q_\ell(s)},\qquad
+ q_\ell(s)=-a_\ell s^2+b_\ell s+c_\ell ,
+ \label{eq:pairnum}
+\end{align}
+with \(a_\ell>0\), \(\deg p_\ell\le r\), and \(L\le m^2\). The sign-change lemma bounds \(P\) and its nonzero normalized limits by \(n_r(L)-1\) sign changes. The positive denominator \(Z_+Z_-\) preserves signs; Lemma~\ref{lem:sign} already gives injectivity at the stated count.
+
+\emph{An equation valid through collisions.} Compact antecedent ranges alone do not control normalized differences: their effective consequent coefficients may diverge near a collision. We instead control the normalized numerators through a fixed-order differential equation. Set \(L=m^2\), keeping zero terms if necessary, order the terms by rule indices, and put \(D_s=\dd/\dd s\). Every pair numerator solves the same-order monic equation
+\begin{align}
+ \mathcal D_L\cdots\mathcal D_1P&=0, &
+ \mathcal D_j&=(D_s-q'_j)^{\,2^{j-1}(r+1)} . \label{eq:ode}
+\end{align}
+Indeed, one factor applied to \(p e^{q_\ell}\) produces
+\([p'+(q_\ell'-q_j')p]e^{q_\ell}\). It raises the degree by at most one. Before \(\mathcal D_\ell\) is applied, that degree is at most
+\[
+ r+\sum_{j<\ell}2^{j-1}(r+1)=2^{\ell-1}(r+1)-1.
+\]
+Because \((D_s-q'_{\ell})(pe^{q_\ell})=p'e^{q_\ell}\), the next operator kills the remaining term. The exponents of the operators satisfy \(k_j=r+1+\sum_{i<j}k_i\), giving \(k_j=2^{j-1}(r+1)\). Successive annihilation in this order proves \eqref{eq:ode}, even at repeated exponents. Its order is \(d_*=(r+1)(2^L-1)\). The monic equation has polynomial coefficients depending continuously on compact antecedent parameters. In particular, passage to a collision does not lower its leading coefficient.
+
+\emph{Compactness of normalized differences.} If \eqref{eq:uniform} failed, there would be nonzero differences \(P_k/Z_k\), \(Z_k=Z_{+,k}Z_{-,k}\), with observation norm less than \(1/k\) times their \(C^1\) norm. Fix \(s_0\in I\) and write \(J_k=(P_k^{(j)}(s_0))_{0\le j<d_*}\). By uniqueness for \eqref{eq:ode}, \(J_k\ne0\). Put \(\widetilde P_k=P_k/\norm{J_k}_2\). Along a subsequence the antecedent parameters and unit initial vectors converge. The derivative vector \(X_k=(\widetilde P_k,\ldots,\widetilde P_k^{(d_*-1)})^\top\) solves \(X_k'=\mathcal A_k(s)X_k\), where the companion matrices converge uniformly on \(I\). Continuous dependence on these matrices and the initial vectors gives uniform convergence of \(X_k\). The limit \(\widetilde P\) has a unit initial vector, and is real analytic by its limiting polynomial-coefficient equation. It is nonzero.
+
+On the same subsequence \(Z_k\) converges in \(C^1\) to a strictly positive analytic denominator by compactness and \(\sigma_{\min}>0\). The quotients \(g_k=\widetilde P_k/Z_k\) converge in \(C^1(I)\) to a nonzero analytic \(g\). Homogeneity gives \(\norm{Hg_k}_\infty\le\norm{g_k}_{C^1}/k\to0\), hence \(Hg=0\). Lemma~\ref{lem:sign} forces at least \(n_r(L)\) sign changes, contradicting the preceding bound. For a shared calibration the difference has one denominator and at most \(m\) polynomial-weighted Gaussian terms. The same argument applies with \(L=m\).
+
+\emph{One width per bank.} Cancel the common quadratic exponent separately in the two banks. The product denominator is positive and the numerator has at most \(L=m^2\) real frequencies \(\gamma_{ij}=c_{+,i}/\sigma_+^2+c_{-,j}/\sigma_-^2\). They can merge as the calibration changes. Use the monic constant-coefficient equation \(\prod_{i,j}(D_s-\gamma_{ij})^{r+1}P=0\), of order \(D=L(r+1)\). Its coefficients depend continuously on the frequencies at repeated roots. The unit-jet argument gives a nonzero solution of the limiting equation. Its real characteristic roots with their limiting multiplicities give at most \(D-1\) zeros by Lemma~\ref{lem:zeros}. Thus \(D\) observations suffice. When both profiles use the same common-width calibration the single numerator has only the \(m\) frequencies \(c_i/\sigma^2\). The same proof makes its \(m(r+1)\) bound uniform even across calibrated installations whose centers coalesce. Equation~\eqref{eq:disjoint} bounds the moment norm by twice the maximum raw error when the channel moments have the stated supports.
+\end{proof}
+
+\input{sections/affine_lower}
+
+\begin{table}[t]
+\caption{Positive interval observations for \(m\) Gaussian rules}\label{tab:counts}
+\centering\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Antecedent information & Sufficient for uniform \(C^1\)\\
+\midrule
+Calibrated, common width$^{\rm a}$ & \(m(r+1)\)\\
+Equispaced, unknown shift$^{\rm a}$ & \((2m-1)(r+1)\)\\
+Fixed pattern, unknown shift$^{\rm b}$ & \((r+1)|\Lambda+\Lambda|\)\\
+Calibrated, unequal widths allowed & \(n_r(m)\)\\
+Free centers, one width per bank & \((r+1)m^2\)\\
+Independent centers and widths$^{\rm c}$ & \(n_r(m^2)\)\\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{.96\columnwidth}{\footnotesize $^{\rm a}$Known common width and distinct template centers. Sharp for the terminal slope under Theorem~\ref{thm:counts}. $^{\rm b}$Known common width. $^{\rm c}$The count in \eqref{eq:nr} is sharp as a universal guarantee for three affine rules.}
+\end{table}
+
+\subsection{Measuring sensitivity in the sensor coordinates}\label{sec:gain}
+Table~\ref{tab:counts} summarizes the observation requirements. To quantify noise amplification on a design, let \(V_\theta\) be the linear rule space at fixed antecedents and \(U=V_{\theta_+}+V_{\theta_-}\). Each admissible pair difference belongs to its corresponding \(U\). Use an independent basis and write \(S_U\) and \(q_U^\top\) for its raw matrix and terminal derivative row. Linear programming duality gives
+\begin{align}
+ \Gamma_U&=\sup_{\substack{g\in U\\\norm{Ag}_\nu\le1}}|Q_sg|
+   =\min_{S_U^\top\lambda=q_U}\sum_i\nu_i|\lambda_i| .
+ \label{eq:gain}
+\end{align}
+Indeed the primal constraints are \(-\nu\le S_Ux\le\nu\). Subtracting their nonnegative dual multipliers gives \(\lambda\), and minimizing over its positive and negative parts gives the weighted absolute sum. An infeasible equation means an unobserved direction has nonzero derivative, so the gain is infinite. A dual minimizer gives exact linear weights on the specified space and worst-case raw noise error \(N\Gamma_U\). The raw coefficients retain all shared endpoint errors in \eqref{eq:disjoint}.
+
+For a calibrated bank the weights apply to its linear span. For uncertain antecedents use \(C_Q=\sup_U\Gamma_U\); at the stated counts the homogeneous proofs give, for the channel partition,
+\[
+ C_Q\le 2C_H |\dot s(T)|\max_i\nu_i.
+\]
+The gain is the exact pair sensitivity when all directions in \(U\) are realizable by small perturbations about a common profile. Unlike coefficient conditioning, \(\Gamma_U\) measures sensitivity of the derivative task directly.

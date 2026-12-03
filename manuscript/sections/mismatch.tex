@@ -1,0 +1,158 @@
+% Residual-qualified recovery and the two-sided physical mismatch law on a uniform grid.
+\section{Derivative estimation with structural mismatch}\label{sec:mismatch}
+\subsection{A residual test for a computed estimate}
+Let \(\Sset\) denote the compact family of nominal \emph{time profiles} \(F\circ s\). A candidate \(\hat f\in\Sset\) returns \(\hat Q=\hat f'(T)\). The minimum-residual choice is
+\begin{equation}
+ \hat f\in\arg\min_{f\in\Sset}\norm{A_t f-y}_\nu .
+ \label{eq:fit}
+\end{equation}
+The continuous objective attains its minimum. For fixed antecedents and box-constrained consequents this is a linear program. Unknown antecedents can be handled by profiling this program over their admissible ranges.
+
+Suppose \(d=f+e\) for some \(f\in\Sset\), with \(\norm e_\infty\le\rho\) and \(\Lip(e')\le M_R\). Let \(C_A=\norm{A_t}_{C\to\ell_\infty(\nu)}\) and let \(C_Q\) satisfy \(|Q(f_1-f_2)|\le C_Q\norm{A_t(f_1-f_2)}_\nu\) on nominal pairs. For these positive kernels \(C_A=\max_i\nu_i^{-1}\int_0^{t_i}e^{-a(t_i-u)}\,\dd u\). Let \(r_y=y-A_t\hat f\). The true nominal profile has residual at most \(N+C_A\rho\), so every exact minimizer, or any candidate satisfying
+\begin{equation}
+ \norm{r_y}_\nu\le N+C_A\rho+\varepsilon,\quad \varepsilon\ge0,
+ \label{eq:rescheck}
+\end{equation}
+can use the corresponding bound below. In fact, every \(\hat f\in\Sset\) satisfies
+\begin{align}
+ |\hat Q-d'(T)|&\le C_Q(\norm{r_y}_\nu+N+C_A\rho)+D_T(\rho,M_R),\nonumber\\
+ D_T(\rho,M_R)&=\inf_{0<u\le T}\left(\frac{2\rho}{u}+\frac{M_Ru}{2}\right).
+ \label{eq:resbound}
+\end{align}
+Indeed, \(\norm{A_t(\hat f-f)}_\nu\le\norm{r_y}_\nu+N+C_A\rho\). The backward secant of \(e\) has magnitude at most \(2\rho/u\) and differs from \(e'(T)\) by at most \(M_Ru/2\). For \(M_R>0\) and \(2\sqrt{\rho/M_R}\le T\), \(D_T=2\sqrt{M_R\rho}\). Under \eqref{eq:rescheck} the first term is bounded by \(C_Q[2(N+C_A\rho)+\varepsilon]\). The guarantee thus depends on the achieved residual rather than global numerical optimality.
+
+For a calibrated bank one can bound the error of the \emph{same fit} more closely. Choose any weights with \(S_U^\top\lambda=q_U\), and set \(h_j=t_j-t_{j-1}\), \(b_h=\int_0^h e^{-ar}\,\dd r\). Then
+\begin{align}
+ B_\lambda&=\sum_{j=1}^n b_{h_j}
+       \left|\sum_{i=j}^n\lambda_i e^{-a(t_i-t_j)}\right|,\nonumber\\
+ |\hat Q-d'(T)|&\le |\lambda^\top r_y|+
+       N\sum_i\nu_i|\lambda_i|+\rho B_\lambda+D_T .
+ \label{eq:signed}
+\end{align}
+Exactness gives \(\lambda^\top A_t f=f'(T)\) for either nominal profile. On cell \(j\) the kernel of \(\lambda^\top A_t\) is \(e^{-a(t_j-u)}\sum_{i\ge j}\lambda_i e^{-a(t_i-t_j)}\). Its absolute integral is exactly \(B_\lambda\), retaining cancellation at shared sensor times. For weights minimizing \eqref{eq:gain}, \(B_\lambda\le C_A\Gamma_U\) and \(|\lambda^\top r_y|\le\Gamma_U\norm{r_y}_\nu\). Hence \eqref{eq:signed} is no larger than \eqref{eq:resbound} with \(C_Q=\Gamma_U\) (or any larger constant). The weights and cell sums are computed at calibration; evaluating the residual-dependent term requires a dot product. With rounded weights, enclose each defect \(|q_U-S_U^\top\lambda|_j\le e_j\) in the original consequent coordinates. Adding \(\sum_j e_j(\bar c_j-\underline c_j)\) to \eqref{eq:signed} covers the difference of the two coefficient vectors in their calibration box \([\underline c,\bar c]\).
+
+\subsection{A matching law for the terminal derivative}
+We now specialize to \(s(t)=t\), unit noise weights and uniform times \(t_j=j\Delta\), \(j=1,\ldots,J\), with \(J\Delta=T\) fixed. Denote the raw operator on this grid by \(A_\Delta\). The physical class \(\Kset\) consists of all \(d\in C^{1,1}[0,T]\) satisfying
+\[
+ \norm d_\infty\le B_0,\qquad \norm{d'}_\infty\le B_1,\qquad \Lip(d')\le M .
+\]
+For a mismatch budget \(\rho\) the admissible inputs are
+\begin{equation}
+ \Kset_\rho=\{d\in\Kset:\min_{f\in\Sset}\norm{d-f}_\infty\le\rho\}.
+ \label{eq:class}
+\end{equation}
+The caps \(B_0,B_1,M\) are fixed and positive. Throughout this subsection \(\Sset\subset\Kset\) is a \emph{fixed compact Gaussian family} of the form \eqref{eq:bank}. Its ranges of centers, widths and consequents are independent of \(N,\rho,\Delta\). Membership of both \(d\) and \(f\) in \(\Kset\) yields \(M_R=2M\) for their difference. The budget \(\rho\) specifies a distance to this same family across all grids.
+
+We assume a fixed finite reference design \(A_0\) of raw samples and a finite \(C_*>0\) satisfying
+\begin{equation}
+ \max\{\norm{g}_\infty,|g'(T)|\}\le C_*\norm{A_0g}_\infty,
+ \quad g\in\Sset-\Sset .
+ \label{eq:reference}
+\end{equation}
+Theorems~\ref{thm:counts} and~\ref{thm:stable} furnish such designs. Two further conditions describe which disturbances the fixed family admits. First, some \(f_b\in\Sset\) has strict physical margins on a terminal interval \(J_b=[T-\delta_b,T]\), \(\delta_b>0\):
+\begin{equation}
+ \sup_{J_b}|f_b|<B_0,\quad \sup_{J_b}|f_b'|<B_1,\quad
+ \Lip_{J_b}(f_b')<M .
+ \label{eq:margin}
+\end{equation}
+Second, \(\Sset\) contains a continuous path of finite length \(L\) in the sup norm whose endpoints \(f_-,f_+\) satisfy
+\begin{equation}
+ V=|f_+'(T)-f_-'(T)|>0 .
+ \label{eq:line}
+\end{equation}
+The path and the margin profile need not coincide.
+A nontrivial line segment \(f_\tau=f_0+\tau v\) in \(\mathcal S\) with \(v'(T)\ne0\) satisfies the path condition.
+Another example is the common translation of two distinct equal-width Gaussian rules with fixed unequal constant consequents: the resulting logistic profiles trace a finite-length path with nonconstant terminal slope over any admissible offset interval of positive length.
+The local margin allows physical caps to be active earlier in the record.
+
+For a class \(\mathcal D\) the global worst-case error is
+\begin{equation}
+ E_{\mathcal D,\Delta}(N)=
+ \inf_{\Phi:\R^J\to\R}\ 
+ \sup_{\substack{d\in\mathcal D\\\norm{n}_\infty\le N}}
+ |\Phi(A_\Delta d+n)-d'(T)| .
+ \label{eq:risk}
+\end{equation}
+A record shared by two admissible inputs forces error at least half their derivative separation for every estimator.
+
+Define the resolution supplied by physical smoothness and sampling to be
+\begin{equation}
+ R_\Delta(N)=\max\{M\Delta,\ M^{2/3}N^{1/3}\}.
+ \label{eq:R}
+\end{equation}
+\begin{theorem}[Noise, mismatch and uniform sampling]
+Under \eqref{eq:plant} and \eqref{eq:class}--\eqref{eq:line}, there exist \(N_0,\rho_0,\Delta_0>0\) such that for \(0\le N\le N_0\), \(0\le\rho\le\rho_0\) and \(0<\Delta\le\Delta_0\) with \(T/\Delta\in\mathbb N\),\label{thm:law}
+\begin{align}
+ E_{\Sset,\Delta}(N)&\asymp N, \nonumber\\
+ E_{\Kset_\rho,\Delta}(N)&\asymp E_{\Sset,\Delta}(N)
+             +\min\{\sqrt{M\rho},\,R_\Delta(N)\}.
+ \label{eq:law}
+\end{align}
+Here \(\asymp\) means bounds by fixed positive multiples. The factors may depend on the plant, horizon, reference design, fixed family, caps, local margins and path, independently of \(N,\rho,\Delta\). Zero noise and zero mismatch are included.
+\end{theorem}
+\begin{proof}
+\emph{The exact family on a fine grid.} For \(g\in\Sset-\Sset\), let \(z_g\) be its clean response. Then
+\(\norm{z_g}_\infty\le T\norm g_\infty\) and
+\(\norm{\dot z_g}_\infty\le(1+aT)\norm g_\infty\).
+Round each fixed reference time to a grid point within \(\Delta\), including the known initial state if needed. By \eqref{eq:reference},
+\[
+ \max\{\norm{g}_\infty,|g'(T)|\}\le C_*\norm{A_\Delta g}_\infty+
+               C_*(1+aT)\Delta\norm{g}_\infty .
+\]
+For \(\Delta\le[2C_*(1+aT)]^{-1}\), absorption gives a uniform grid constant \(2C_*\). The fit and the true nominal profile differ in raw observations by at most \(2N\), so the exact-family error is at most \(4C_*N\). For the lower bound let \(N>0\) and divide the path by arc length into \(k=\max\{1,\lceil TL/(2N)\rceil\}\) pieces. Each endpoint pair has raw distance at most \(TL/k\le2N\). By telescoping, one pair differs in terminal slope by at least \(V/k\). Opposite errors of half its raw difference give both members the same midpoint record, forcing error at least \(V/(2k)\), of order \(N\) for small \(N\). At \(N=0\) the upper bound gives exact recovery.
+
+\emph{Upper bound using the structure.} Every \(d\in\Kset_\rho\) has a closest \(f\in\Sset\). In \eqref{eq:resbound} take an exact minimum-residual fit, \(C_Q=2C_*\), \(C_A\le T\) and \(M_R=2M\). For small \(\rho\) the span \(2\sqrt{\rho/(2M)}\) is available, and the resulting bound is \(C(N+\sqrt{M\rho})\), with fixed constants. The \(\rho\) term is absorbed for sufficiently small budgets and fixed \(M>0\).
+
+\emph{Upper bound using physical smoothness.} Two adjacent spans can be chosen before observing the record. For a span of length \(h\) put \(\alpha_h=e^{-ah}\), and let \(X_h\) have density \(e^{-ar}/b_h\) on \([0,h]\). This is quadrature notation for a deterministic plant average. Take a recent span \(h\) and a preceding span \(k\), both grid multiples with \(h+k\le T\). Define \(R=X_h\), \(U=h+X_k\), \(l=\mathbb E(U-R)>0\), and
+\begin{align}
+ m(t,h)&=[y(t)-\alpha_h y(t-h)]/b_h,\nonumber\\
+ \hat q_{h,k}&=[m(T,h)-m(T-h,k)]/l . \label{eq:local}
+\end{align}
+In clean data \(m(t,h)=\mathbb E[d(t-X_h)]\). Since \(R\le U\) under any coupling of their marginals,
+\begin{align*}
+ m(T,h)-m(T-h,k)&=\mathbb E[d(T-R)-d(T-U)]\\
+ &=\mathbb E\int_R^U d'(T-x)\,\dd x .
+\end{align*} The averaging weights are positive and have total mass \(l\), so affine disturbances are exact. Write \(\nu_T,\nu_m,\nu_e\) for the noise weights at \(T,T-h,T-h-k\), respectively, with zero weight at the known initial state. Then
+\begin{align}
+ |\hat q_{h,k}-d'(T)|&\le M\frac{\mathbb E(U^2-R^2)}{2l}
+                       +\frac{N}{l}\,W_{h,k},\nonumber\\
+ W_{h,k}&=\frac{\nu_T+\alpha_h\nu_m}{b_h}
+       +\frac{\nu_m+\alpha_k\nu_e}{b_k}.
+ \label{eq:localbound}
+\end{align}
+The bias follows by integrating \(|d'(T-x)-d'(T)|\le Mx\). The three raw coefficients before division by \(l\) are \(1/b_h,-(\alpha_h/b_h+1/b_k),\alpha_k/b_k\), giving \(W_{h,k}\). A quadratic with constant second derivative of magnitude \(M\) and noises at the appropriately signed box endpoints attain the sum on the curvature-only class. Thus both terms can be used directly to choose sensor spans, including unequal ones.
+
+For the rate take unit weights and \(k=h\). The bias is at most \(M(\mathbb EX_h+h/2)\le Mh\), and the noise term is at most \(2(1+\alpha_h)N/(b_hh)\). Since \(b_h\ge e^{-aT}h\), rounding \(\max\{\Delta,(N/M)^{1/3}\}\) up to a grid multiple yields error at most a fixed multiple of \(R_\Delta(N)\) for small budgets. Taking the smaller guaranteed error from this estimate and the structural fit proves the upper side of \eqref{eq:law}, using \(E_{\Sset,\Delta}(N)\asymp N\).
+
+\emph{Independent lower bound using two physical inputs.} To construct a prescribed ambiguity in the \emph{state}, take \(\psi(u)=\tfrac12u^2(1-u)^3\) on \([0,1]\) and extend it by zero for \(u>1\). Put
+\begin{align}
+ g_\ell(t)&=b\ell^3\psi((T-t)/\ell),\qquad w_\ell=g_\ell'+a g_\ell .
+ \label{eq:bump}
+\end{align}
+Here \(0<\ell<T\). At \(u=1\) the function and its first two derivatives vanish. The extension has a Lipschitz second derivative. At \(u=0\), \(\psi(0)=\psi'(0)=0\) and \(\psi''(0)=1\). It follows that \(g_\ell(0)=0\), \(w_\ell\in C^{1,1}\) and
+\begin{equation}
+ g_\ell(T)=w_\ell(T)=0,\qquad w_\ell'(T)=b\ell .
+ \label{eq:bumpjet}
+\end{equation}
+Every differentiation of \(\psi((T-t)/\ell)\) supplies a factor \(-1/\ell\). On a fixed bounded range of lengths, a constant \(K\ge1\) depending only on \(a,T,\psi\) gives
+\begin{align}
+ \norm{g_\ell}_\infty&\le Kb\ell^3, &\norm{w_\ell}_\infty&\le Kb\ell^2,\nonumber\\
+ \norm{w_\ell'}_\infty&\le Kb\ell, &\Lip(w_\ell')&\le Kb .
+ \label{eq:bumpcaps}
+\end{align}
+Choose \(b=\kappa M>0\) once so \(Kb<M-\Lip_{J_b}(f_b')\). Fix \(0<\ell_0<\delta_b\) so \(Kb\ell_0^2\) and \(Kb\ell_0\) fit the remaining local amplitude and slope margins. Outside \(J_b\) the disturbance equals \(f_b\). Its derivative is continuous at the seam, and the Lipschitz bounds on adjacent intervals combine by splitting a difference at that seam. Thus \(d_\pm=f_b\pm w_\ell\) respect the physical caps and \(\operatorname{dist}_\infty(d_\pm,\Sset)\le\norm{w_\ell}_\infty\le Kb\ell^2\); they belong to \(\Kset_\rho\) when \(\ell\le\ell_0\) and \(Kb\ell^2\le\rho\). Their state trajectories are exactly \(z_{f_b}\pm g_\ell\) by \eqref{eq:plant} and the initial condition. Their derivative half-gap is exactly \(b\ell\).
+
+There are two ways to hide this pair. First, take
+\[
+ \ell=\min\{\ell_0,(\rho/Kb)^{1/2},(N/Kb)^{1/3}\}.
+\]
+The sample noises \(n_{\pm,j}=\mp g_\ell(j\Delta)\) meet their raw bounds, giving both inputs the record \(A_\Delta f_b\). For positive small budgets the half-gap is bounded below by a fixed multiple of \(\min\{\sqrt{M\rho},M^{2/3}N^{1/3}\}\). Second, take
+\[
+ \ell=\min\{\ell_0,(\rho/Kb)^{1/2},\Delta\}.
+\]
+Every earlier sample lies at or before the left edge of the support and the endpoint sample sees \(g_\ell(T)=0\). The same record is now shared with zero noise. This yields a lower bound of order \(\min\{\sqrt{M\rho},M\Delta\}\), including when \(N=0\). A zero-width branch contributes zero. Taking the larger of these two lower bounds gives the minimum in \eqref{eq:law} because \(\max\{\min(x,y),\min(x,z)\}=\min\{x,\max(y,z)\}\). Finally \(\Sset\subset\Kset_\rho\) also gives \(E_{\Kset_\rho,\Delta}\ge E_{\Sset,\Delta}\). The larger of two nonnegative bounds is at least half their sum, completing the lower side.
+\end{proof}
+
+With zero noise the mismatch-induced ambiguity has order \(\min\{\sqrt{M\rho},M\Delta\}\). The physical terms in \eqref{eq:law} cross at \(\rho=R_\Delta(N)^2/M\), of order \(M\Delta^2\) on a coarse grid and \(M^{1/3}N^{2/3}\) when the noise-optimal span is resolved. Exact or sufficiently accurate structure retains the linear noise scale.
+
+For span selection one can minimize \eqref{eq:localbound} over the available triples offline. For example, at \(a=0\) with three unit-weight noisy readings, the bound reduces to \(M(2h+k)/3+4N/(hk)\). With unconstrained positive spans its minimum occurs at \(k=2h\), \(h=(3N/M)^{1/3}\), giving \(2\sqrt[3]{3}\,M^{2/3}N^{1/3}\). Equal spans give the larger constant \(3\). On a finite grid minimize \eqref{eq:localbound} over the available triples.

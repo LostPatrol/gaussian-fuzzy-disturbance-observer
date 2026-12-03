@@ -1,0 +1,129 @@
+% Four raw-channel studies and the numerical scope of their conclusions.
+\section{Numerical studies}\label{sec:examples}
+All studies use \(\dot z+z=d\) on \([0,1]\), \(z(0)=0\), three rules, unit raw noise weights and the task \(d'(1)\). Unless stated otherwise \(s=t\) and \(|c_j^{\rm out}|\le0.1\) for constant consequents. Raw responses use 80-point Gauss--Legendre quadrature split at path corners and support boundaries; derivatives are analytic and linear programs use HiGHS. Higher-order or adaptive integration checks the numerical results.
+
+\subsection{E1. Four indistinguishable samples}
+Use centers \((0.2,0.5,0.8)+\eta\), width \(0.30\) and \(|\eta|\le0.06\). For shifts \(\pm0.06\), maximize the terminal slope gap over the consequent boxes subject to equal states at \(t=0.25,0.50,0.75,1\). The resulting profiles agree at these samples to numerical precision but their terminal derivatives differ by \(2.8\times10^{-3}\). The fifth sample at \(t=0.875\) separates their states by \(9.9\times10^{-6}\) (Fig.~\ref{fig:count}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{threshold}
+\caption{Two translated three-rule profiles in E1. Above, the four shared observations and the added fifth sample lie on the difference of the filtered responses. Below, the derivative difference at the terminal sample persists.}
+\label{fig:count}
+\end{figure}
+
+For the two shifts the four-time matrix has rank four in a five-dimensional pair space. Adding the derivative row or the fifth state row raises the rank to five. The fifth reading guarantees discrimination of this pair for all admissible errors exactly when its state gap exceeds twice the noise allowance. Thus the sharp clean count does not by itself determine sensor precision.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{collisions}
+\caption{E2 on 17 fixed raw samples. Above, the condition number of the column-normalized first bank diverges at coincidence. Below, the fixed-bank gain and the gain of the pair \(i=j=0\) are shown with the range of the nine tested pairs shaded. At zero spacing both gains use their actual reduced spaces.}
+\label{fig:collision}
+\end{figure}
+
+\subsection{E2. Coefficients and derivative weights near a collision}
+Take \(t_i=i/17\), the sufficient count in Theorem~\ref{thm:stable} for \(m=3,r=0\). In the first bank the centers are \(0.5+h(-1,0,1)\) and the width is \(0.30\). We use
+\[
+ h=0.25,\ 0.12,\ 0.06,\ 0.03,\ 0.01,\ 0.003,\ 0.001,\ 0 .
+\]
+The coefficient diagnostic is the spectral condition number of the raw matrix after normalizing each column to unit Euclidean norm. The derivative diagnostic \(\Gamma_U\) uses the unscaled raw samples in \eqref{eq:gain}. For paired tests the second bank has centers and widths
+\begin{align*}
+ &(0.16,0.53,0.86)+i(0.035,-0.015,0.025),\\
+ &(0.24,0.33,0.40)+j(0.045,0.025,-0.035),
+\end{align*}
+with \(i,j\) chosen independently from \(\{-1,0,1\}\). Each of the nine sums of rule spaces at each spacing contains a common constant. We use that constant once and add the two outer memberships of the second bank.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{recovery}
+\caption{Terminal derivative error on the 17-sample channel. (a) Two structural fits and the equal-span local estimate on exact Gaussian data. (b) Mismatch amplitude at \(M_R=1\). (c) Residual curvature at \(\rho=10^{-4}\). In (b) and (c), the two bounds apply to the same calibrated fit at \(N=10^{-5}\). Each curve dependent on the record shows the maximum over eight raw noise patterns.}
+\label{fig:recovery}
+\end{figure*}
+
+Near coincidence, an SVD cutoff on the original columns can discard a real derivative direction. For \(h>0\), let \(x=h(t-0.5)/\sigma^2\), \(\gamma=e^{-h^2/(2\sigma^2)}\) and \(D=1+2\gamma\cosh x\). An equivalent basis for the first bank is
+\begin{equation}
+ 1,\qquad \frac{2\gamma\sinh x}{hD},\qquad
+ \frac{4\gamma\sinh^2(x/2)}{h^2 D}.
+ \label{eq:basis}
+\end{equation}
+The last two columns use the difference of the outer memberships and the identity \(2\sinh^2(x/2)=\cosh x-1\) to avoid cancellation. At \(h=0\) the first space reduces to constants. The dual is solved in orthonormal observation coordinates and checked against the original features.
+
+As \(h\) decreases from \(0.25\) to \(0.001\), the coefficient condition number increases by nearly five orders of magnitude, while the fixed-bank derivative gain rises from 54 to 84 (Fig.~\ref{fig:collision}). The reference pair gain increases only from 574 to 586. The spread across the nine pairs shows the additional noise cost of uncertain antecedents. At coincidence the fixed bank represents constants and its derivative gain is zero; the pair space also loses dimensions. These are task gains on the specified spaces.
+
+\subsection{E3. Recovery from a noisy finite history}
+\subsubsection*{E3(a). Translated constant-consequent bank}
+Keep the 17 times and use the E1 family. Generate the profile with \(c^{\rm out}=(0.065,-0.045,0.09)\) and \(\eta=0.017\). The calibrated estimator knows this shift. The second estimator only knows the interval \([-0.06,0.06]\). For each noise level use eight deterministic raw error vectors indexed by \(k=1,\ldots,8\),
+\begin{equation}
+ n_i^{(k)}=N\cos\!\big[2\pi(ki/19+k/11)\big],
+ \qquad 1\le i\le17 .
+ \label{eq:patterns}
+\end{equation}
+Use \(N=10^{-j},3\times10^{-j}\) for \(j=4,5,6,7\). The unknown shift is estimated by profiling the consequent LP on 25 uniformly spaced shifts, then refining sampled minima and boundary intervals by bounded scalar minimization. A 112-point quadrature checks \eqref{eq:rescheck}.
+
+The equal-span comparator uses \eqref{eq:local} with \(h=k=j/17\), \(1\le j\le8\), choosing the smallest bound in \eqref{eq:localbound}. We also minimize that bound over all 136 available triples ending at \(T\). To supply the same curvature cap for both choices, write \(\varphi_j=\mu_j/\sum_i\mu_i\) and \(a_j=c_j/\sigma^2\), and take expectations with weights \(\varphi_j\). Then
+\[
+ \varphi_j''=\varphi_j\big[(a_j-\mathbb E a)^2-\operatorname{Var}(a)\big].
+\]
+Write \(D_a=\max a_j-\min a_j=0.6/0.30^2\). The variance is at most \(D_a^2/4\). Since \(\varphi'_j=\varphi_j(a_j-\mathbb E a)\), Cauchy--Schwarz gives \(\norm{F'}_\infty\le0.1D_a/2\). The displayed second derivative similarly gives the curvature cap \(M_0=0.1D_a^2/2\). Both bounds hold for every allowed shift and consequent vector before the test signal is observed.
+
+All 64 records met the residual criterion within numerical tolerance. At \(N=10^{-5}\), the maximum derivative errors over the eight patterns were \(3.2\times10^{-4}\) (calibrated), \(1.4\times10^{-3}\) (unknown shift) and \(1.6\times10^{-2}\) (equal-span local estimate). At low noise the structural fits improve with noise reduction, whereas the local error approaches its finite-span bias (Fig.~\ref{fig:recovery}a). Optimizing unequal spans reduces the local error guarantee by about 6\% at \(N=10^{-4}\) and 4\% at \(3\times10^{-4}\), compared with optimizing equal spans.
+
+
+\subsubsection*{E3(b). Independent affine Gaussian bank}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{affine_recovery.pdf}
+\caption{Maximum absolute error in \(d'(1)\) over eight noise patterns at each noise bound. Panels (a) and (b) compare nested grids for the first bank. Panels (a) and (c) compare the two banks on the same 18-reading grid and noise patterns.}
+\label{fig:affine-recovery}
+\end{figure*}
+
+We estimate \(d'(1)\) at the 18-reading threshold of Theorem~\ref{thm:stable} and on a nested 36-reading grid, with \(t_i=i/n\). The generating centers and widths are \((0.18,0.52,0.82)\) and \((0.24,0.33,0.40)\). The affine consequents are \(p_j(t)=b_j+k_j(t-0.5)\), with \(b=(0.065,-0.045,0.09)\) and \(k=(0.04,-0.06,0.03)\), giving \(d'(1)=0.12246\). The calibrated fit knows the antecedents. The independent-antecedent fit uses the box \(c_j\in[0,1]\), \(\sigma_j\in[0.20,0.45]\), \(|b_j|,|k_j|\le0.1\), which permits rule collisions. At the eight noise levels of E3(a) use \(n_i^{(k)}=N\cos[2\pi(17kt_i/19+k/11)]\). Both grids thus see the same errors at shared sampling times.
+
+For each record the unknown fit starts from up to six prescribed antecedent vectors. An LP initializes the consequents. Bounded nonlinear least squares with analytic derivatives then varies all 12 parameters, and a minimax LP refits the consequents at each proposed set of antecedents. If the residual still exceeds \eqref{eq:rescheck}, a second least-squares step penalizes violations of the raw noise box before the LP is repeated. Selection uses the measured residual and the prescribed noise allowance. The generating parameters enter only record generation, scoring and the calibrated comparator.
+
+For the smoothness-only comparator, let $a_j(t)=-(t-c_j)/\sigma_j^2$, $D=25$, and $D_2=25-1/0.45^2$. Over the declared parameter box the ranges of $a_j$ and $a_j'$ at any $t$ are at most $D$ and $D_2$. The identity
+\[
+ \varphi_j''=\varphi_j[(a_j-\mathbb E a)^2-\operatorname{Var}(a)+a_j'-\mathbb E a']
+\]
+gives $\sum_j|\varphi_j''|\le(D^2+D_2)/2$ and $\sum_j|\varphi_j'|\le D/2$. Since $|p_j|\le0.15$ and $|p_j'|\le0.1$, the uniform curvature cap is $M_1=0.15(D^2+D_2)/2+0.1D\approx50.88$. The local estimate minimizes \eqref{eq:localbound} over all available triples with this conservative cap, independently of the record.
+
+All 128 independent fits meet the raw residual criterion with the numerical allowance \(5\times10^{-10}\). Of these, 105 meet the noise bound \(N\) itself, and the largest excess is \(4.75\times10^{-10}\). All 128 calibrated fits satisfy the unpadded bound. A separate quadrature with 24 nodes per sampling cell reproduces the raw residuals within \(1.8\times10^{-17}\). At \(N=10^{-7}\) the maximum terminal errors over eight patterns are \(9.44\times10^{-5}\), \(7.99\times10^{-4}\) and \(5.43\times10^{-3}\) for the calibrated, independent and local estimates on the 18-reading grid. With 36 readings the independent-fit error falls to \(5.89\times10^{-4}\) (Fig.~\ref{fig:affine-recovery}). At \(N=10^{-5}\) the local estimate has lower maximum error than the independent fit on both grids.
+
+The second bank uses the same 18-reading grid, noise levels, patterns and solver. Its centers are \((0.30,0.38,0.74)\) and its widths are \((0.36,0.22,0.28)\). In the same rule order, the consequents \(p_j(t)=b_j+k_j(t-0.5)\) have \(b=(-0.055,0.075,-0.025)\) and \(k=(-0.04,0.065,-0.075)\), giving \(d'(1)=-0.09668\). All 64 independent fits meet the padded residual bound and 59 meet \(N\) itself.
+
+\begin{table}[t]
+\caption{Maximum errors and wins out of 100 at 18 readings}\label{tab:affine-wins}
+\centering\small
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{First bank} & \multicolumn{3}{c}{Second bank}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\(N\) & Fit & Local & Wins & Fit & Local & Wins\\
+\midrule
+\(10^{-7}\)          & 0.80 & 5.43 & 100 & 0.56 & 11.2 & 100\\
+\(3\times10^{-7}\) & 1.13 & 5.44 & 100 & 0.95 & 11.2 & 100\\
+\(10^{-6}\)          & 2.11 & 5.50 & 100 & 2.59 & 11.3 & 100\\
+\(3\times10^{-6}\) & 3.52 & 5.66 &  97 & 5.50 & 11.5 & 100\\
+\(10^{-5}\)          & 11.1 & 6.22 &  82 & 17.0 & 12.0 &  82\\
+\(3\times10^{-5}\) & 21.6 & 29.5 &  87 & 49.0 & 23.7 &  85\\
+\(10^{-4}\)          & 12.5 & 111  &  86 & 17.0 & 105  &  88\\
+\(3\times10^{-4}\) & 37.0 & 343  &  93 & 45.4 & 338  &  88\\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{.96\columnwidth}{\footnotesize Fit and Local show maximum absolute errors (in units of \(10^{-3}\)) over eight prescribed noise patterns. Wins counts lower fit errors in paired trials with i.i.d. uniform noise on \([-N,N]\).}
+\end{table}
+
+At the three lowest noise levels the independent fit wins all 100 paired trials in both banks (Table~\ref{tab:affine-wins}). At \(N=10^{-5}\) the local estimate has the smaller maximum over the eight prescribed patterns in both banks. At \(3\times10^{-5}\) the ordering of these maxima depends on the generating profile. In the random trials the fit wins 87 and 85 of 100 pairs in the first and second banks, respectively. Over the prescribed patterns in the second bank, its maximum error is more than twice the local maximum. At the two highest levels the fit again has the smaller maximum in both banks. Estimator choice thus depends on the tested noise and the error criterion.
+
+\subsection{E4. Amplitude and curvature of an off-model disturbance}
+Add \(e(t)=\rho b((t-c)/\ell)\) to the E3(a) signal, with
+\begin{equation}
+ b(x)=(1-x^2)_+^3,\qquad
+ \ell=\sqrt{6\rho/M_R},\qquad c=1-\ell/2 .
+ \label{eq:offmodel}
+\end{equation}
+Here \(x_+=\max(x,0)\). All tested supports leave a nonempty initial interval with \(e=0\). The disturbance equals the analytic nominal function there and differs from it near \(T\), so it cannot be any analytic Gaussian profile on the full interval. Since \(\norm b_\infty=1\), \(\norm{b''}_\infty=6\), and \(b'(1/2)=-27/16\), the construction gives
+\[
+ \norm e_\infty=\rho,\qquad \Lip(e')=M_R,\qquad
+ e'(1)=-\frac{27}{16\sqrt6}\sqrt{M_R\rho}.
+\]
+Thus \(\rho\) bounds the distance to the family and specifies the exact amplitude relative to the generating profile.
+
+Use the calibrated fit and the eight noise patterns at \(N=10^{-5}\). Sweep \(\rho\in\{1,3,10,30,100\}\times10^{-5}\) at \(M_R=1\), and \(M_R\in\{1/4,1/2,1,2,4,8,16\}\) at \(\rho=10^{-4}\). All fits meet the residual criterion within numerical tolerance. The raw weights give \(\Gamma_U\approx51\) and \(B_\lambda\approx9.7\), compared with \(C_A\Gamma_U\approx32\). At \((\rho,M_R)=(10^{-4},1)\), the observed maximum derivative error is \(7.2\times10^{-3}\). The maximum residual-norm bound is about \(0.0242\), while the corresponding maximum signed-weight bound is about \(0.0218\), a reduction of 10\% (Fig.~\ref{fig:recovery}b--c). At fixed mismatch amplitude the derivative error increases with residual curvature, consistent with the separate roles of \(\rho\) and \(M_R\) in the guarantee.
+

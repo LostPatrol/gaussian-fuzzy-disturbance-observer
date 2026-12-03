@@ -1,0 +1,7 @@
+condition,verified
+determinant at left endpoint is negative,True
+determinant at right endpoint is positive,True
+minor and pivot are positive throughout the box,True
+"R1 image lies in (4,5)",True
+"R2 image lies in (40,63)",True
+"S2 image lies in (100,150)",True

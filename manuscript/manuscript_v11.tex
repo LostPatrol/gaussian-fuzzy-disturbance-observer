@@ -1,0 +1,34 @@
+% Anonymous IEEE TFS manuscript, v11 (E3(b) extension). Compile from this directory with pdfLaTeX and BibTeX.
+\documentclass[letterpaper,10pt,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,cite}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Disturbance Derivative Estimation With Gaussian Fuzzy Models: Identifiability and Uniform Stability},
+  pdfsubject={Terminal derivative recovery from a sampled first-order channel}}
+\interdisplaylinepenalty=2500
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem*{signlemma}{Lemma (Polynomial-weighted Gaussian sums)}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\Kset}{\mathcal K}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\R}{\mathbb R}
+
+\begin{document}
+\raggedbottom
+\title{Disturbance Derivative Estimation With Gaussian Fuzzy Models: Identifiability and Uniform Stability}
+\author{}
+\maketitle
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/counts}
+\input{sections/stability}
+\input{sections/mismatch}
+\input{sections/experiments}
+\input{sections/conclusion}
+\IEEEtriggeratref{29}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

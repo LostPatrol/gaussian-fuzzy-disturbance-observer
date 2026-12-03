@@ -1,0 +1,90 @@
+% Realizable three-rule Gaussian pair with identical uniform raw readings and a nonzero terminal slope gap.
+\subsection{A three-rule pair concealed by 17 readings}\label{sec:affinelower}
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:stable}]
+A sharpness proof must satisfy both the moment-nullspace conditions and the coefficient and membership constraints of two realizable Gaussian banks.
+
+\emph{Moment-nullspace construction.} Take \(a=0\), \(s=t\), \(x=2t-1\), and \(\epsilon=1/100000\). We construct a difference \(xG(-\epsilon x^2)\). Use indices \(i,j=0,1,2\), rates \(\alpha=(0,1,\theta)\), \(\beta=(0,2,5)\), and \(\kappa_{ij}=\alpha_i+\beta_j\). Write
+\begin{align}
+ E(u)&=\sum_{i,j} C_{ij}e^{\kappa_{ij}u},\qquad G(u)=E(u)/D(u),\nonumber\\
+ D(u)&=\sum_{i,j}R_iS_j e^{\kappa_{ij}u},\qquad
+ C_{ij}=R_iS_j(b_i-d_j). \label{eq:affinecouple}
+\end{align}
+Here \(R_i,S_j>0\). We must obtain the additive differences \(b_i-d_j\) with these same positive masses in the denominator.
+
+Oddness cancels the central sampling cell and pairs the other 16. In the eight positive cells put \(v=x^2\). The conditions become
+\begin{equation}
+ \int_{v_{k-1}}^{v_k}G(-\epsilon v)\,\dd v=0,\qquad
+ v_k=((2k+1)/17)^2, \label{eq:radial}
+\end{equation}
+for \(1\le k\le8\), with \(v_0=1/17^2\). They make all raw prefix differences zero.
+
+Let \(\theta\in J=[3.990,3.991]\), \(R=(1,R_1,R_2)\), \(S=(1,15,S_2)\), and \((R_1,R_2,S_2)\in\mathcal B=[4,5]\times[40,63]\times[100,150]\). The eight rows of the moment matrix \(M\) integrate \(e^{-\epsilon\kappa_{ij}v}/D(-\epsilon v)\) over the cells in \eqref{eq:radial}. Its signed maximal minors give a continuously normalized null vector
+\begin{equation}
+ C_{ij}=\omega_{ij}\xi_{ij},\qquad
+ \omega_{ij}=\prod_{(k,l)\ne(i,j)}(\kappa_{ij}-\kappa_{kl})^{-1}, \label{eq:cofactorbox}
+\end{equation}
+with \(1-72\epsilon\le\xi_{ij}\le1\). All nine sum rates are distinct on \(J\). Let \(V\) denote the Vandermonde product on sorted nodes. For eight ordered points \(y_p\in[-\epsilon,0]\) and eight ordered rates \(k_q\in[0,9]\), Floater's determinant bound \cite[Th.~1]{floaterexp} gives
+\[
+ e^{-72\epsilon}\ \le\
+ \frac{(\prod_{j=1}^7j!)\det[e^{y_p k_q}]}{V(y)V(k)}\ \le\ 1 .
+\]
+Let \(M_{-q}\) omit column \(q\) after sorting the nine rates. Reverse the rows and write \(y_p=-\epsilon u_p\), where \(u_p\in[v_{8-p},v_{9-p}]\), \(1\le p\le8\). Then the integration nodes are ordered increasingly in \(y\). By multilinearity,
+\begin{align*}
+ W&=\int_{\text{ordered cells}}
+       \frac{V(y)}{\prod_{j=1}^7j!}\prod_{p=1}^8
+             \frac{\dd u_p}{D(y_p)}>0,\\
+ \det M_{-q}&=W V(\kappa_{-q})\xi_q,
+ \qquad e^{-72\epsilon}\le\xi_q\le1.
+\end{align*}
+The common row permutation has no effect on the nullspace. Dividing the signed cofactors by \(W V(\kappa)\) (up to a common sign) gives \eqref{eq:cofactorbox}, since the missing Vandermonde factors are precisely \(\prod_{k\ne q}(\kappa_q-\kappa_k)\). All minors are nonzero, so \(\operatorname{rank}M=8\), and this normalization is continuous.
+
+\emph{Realization of the two banks.} Denote the columns of \(C\) by \(C_0,C_1,C_2\). Solve \(C_2=A C_0+B C_1\) on rows 0 and 1, with minor \(m_0=C_{00}C_{11}-C_{10}C_{01}\). Put \(h_i=C_{i1}-15 C_{i0}\). The rational interval certificate needed for the fixed point is
+\begin{align*}
+ \det C|_{\theta=399/100}&<0<\det C|_{\theta=3991/1000},\\
+ m_0&>0,\qquad h_0>0,\\
+ 4<h_1/h_0&<5,\qquad 40<h_2/h_0<63,\\
+ 100<A+15B&<150.
+\end{align*}
+Exact rational interval arithmetic verifies these inequalities as follows: split \(J\) into 20 equal closed intervals; on each, bound every affine rate difference by its endpoint values, form the reciprocal products in \eqref{eq:cofactorbox}, and multiply by \([1-72\epsilon,1]\). Substitute the resulting entry intervals into \(m_0,h_i\) and
+\[
+ A=\frac{C_{02}C_{11}-C_{12}C_{01}}{m_0},\quad
+ B=\frac{C_{00}C_{12}-C_{10}C_{02}}{m_0}.
+\]
+The six-term determinant evaluated on the two singleton endpoint intervals gives the strict signs above.
+
+Let \(\Pi_J\) clip a real number to \(J\). The continuous map
+\[
+ (\theta,R_1,R_2,S_2)\ \longmapsto\
+ \big(\Pi_J(\theta-\det C),h_1/h_0,h_2/h_0,A+15B\big)
+\]
+maps \(J\times\mathcal B\) into itself. Brouwer's theorem gives a fixed point. The endpoint signs force \(\theta\) into the interior, hence \(\det C=0\). Since \(m_0>0\), the column relation holds on all three rows. Set
+\[
+ b_i=C_{i0}/R_i,\qquad
+ (d_0,d_1,d_2)=(0,-h_0/15,-Bh_0/S_2).
+\]
+At the fixed point, \(h_i=R_i h_0\), \(C_{i1}=15C_{i0}+h_i\), and \(C_{i2}=S_2 C_{i0}+B h_i\). Substitution gives all nine identities in \eqref{eq:affinecouple}.
+
+For either rate triple \(k=(0,k_1,k_2)\) and its masses \(w=(1,w_1,w_2)\), put \(l_i=\log(w_{i+1}/w_i)/(k_{i+1}-k_i)\). The box gives \(R_1<R_2<R_1^\theta\) and \(15<S_2<15^{5/2}\), hence \(l_0>l_1>0\) in both banks. Set \(p=k_2l_1/(l_0-l_1)\), \(H=l_0p(p+k_1)\). Then \(\log w_i=H/p-H/(p+k_i)\) and the memberships
+\[
+ \mu_i(x)=
+ \exp\!\left[-\left(\sqrt{\epsilon(p+k_i)}\,x
+                      -\sqrt{H/(p+k_i)}\right)^2\right]
+\]
+have unit peaks. Expanding their exponents gives
+\[
+ \log\mu_i(x)=-\epsilon p x^2+2\sqrt{\epsilon H}x-H/p
+                 +\log w_i-\epsilon k_i x^2 .
+\]
+The first three terms are common, so their normalized weights are exactly \(w_i e^{-\epsilon k_i x^2}/\sum_j w_j e^{-\epsilon k_j x^2}\). In \(t=(x+1)/2\) their centers and positive widths are distinct within each bank. With consequents \(x b_i\) and \(x d_j\) the difference is \(xG(-\epsilon x^2)\). All parameters lie in fixed compact boxes. Scaling both sets of consequents can accommodate any prescribed coefficient neighborhood of zero.
+
+\emph{Terminal derivative separation.} Each integral in \eqref{eq:radial} forces an interior crossing of \(E\). Lemma~\ref{lem:zeros} allows at most eight zeros, so all are simple and lie to the right of \(-\epsilon\). The zero frequency drops out of \(E'\). Its seven possible zeros are exhausted between successive roots of \(E\), hence \(E'/E<0\) at \(-\epsilon\). There \(D'/D\ge0\), so \(G'/G<0\). Differentiating in \(t\) gives the terminal gap \(\delta_Q=2|G(-\epsilon)-2\epsilon G'(-\epsilon)|>2|G(-\epsilon)|>0\).
+
+For any known \(a>0\) keep these banks in the antecedent coordinate, let \(\Delta=1/17\), and prescribe on cell \(j\)
+\[
+ s(t)=t_{j-1}+\Delta\,
+       \frac{e^{a(t-t_{j-1})}-1}{e^{a\Delta}-1}.
+\]
+This increasing sweep fixes all grid nodes and has positive terminal speed. On the cell \(e^{-a(t_j-t)}\dd t=(1-e^{-a\Delta})\dd s/(a\Delta)\), so \eqref{eq:disjoint} again gives 17 identical raw readings. The chain rule preserves the nonzero slope gap.
+\end{proof}
+
+As a numerical check on the integrator construction, we fixed the scale by \(\sum_{ij}C_{ij}\kappa_{ij}^8=1\) and solved for a representative at 150-digit precision. Direct integration of the six unit-peak Gaussian rules at 125 digits gives a maximum discrepancy of \(7.55\times10^{-118}\) across the 17 raw readings and a terminal slope gap of \(1.23\times10^{-49}\). The centers lie outside the unit observation interval. The exact sample equality follows from the moment construction above. Section~\ref{sec:examples} tests recovery at 18 readings with centers inside the observation interval.
